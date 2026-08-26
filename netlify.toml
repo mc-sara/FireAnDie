@@ -3,7 +3,25 @@
   command = ""
   functions = "netlify/functions"
 
+# HTML 不缓存，确保每次拿到最新版本
 [[headers]]
-  for = "/*"
+  for = "/*.html"
     [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# JS/CSS 短缓存
+[[headers]]
+  for = "/*.js"
+    [headers.values]
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/*.css"
+    [headers.values]
+    Cache-Control = "public, max-age=300"
+
+# 图片等静态资源长缓存
+[[headers]]
+  for = "/assets/*"
+    [headers.values]
+    Cache-Control = "public, max-age=86400"
