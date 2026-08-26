@@ -10,8 +10,18 @@
 <body>
   <div id="app">
 
-    <!-- 首页 -->
-    <section id="home-screen" class="screen active">
+    <!-- 初始页：固定收件人"羊的前任" -->
+    <section id="intro-screen" class="screen active">
+      <img class="title-img" src="assets/paper/祭.png" alt="祭">
+      <div class="fixed-recipient">为「羊的前任」烧纸</div>
+      <div id="intro-counts" class="counts-box">加载中…</div>
+      <div id="intro-picker" class="picker"></div>
+      <div id="intro-current-name" class="current-name">金纸</div>
+      <button id="intro-burn-btn" class="burn-btn">点燃</button>
+    </section>
+
+    <!-- 首页：自选收件人 -->
+    <section id="home-screen" class="screen">
       <img class="title-img" src="assets/paper/祭.png" alt="祭">
       <div class="input-row">
         <label for="name-input">收件人</label>

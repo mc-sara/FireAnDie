@@ -35,6 +35,35 @@ body {
   display: flex;
 }
 
+/* ========== 初始页 ========== */
+#intro-screen {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.fixed-recipient {
+  font-size: 18px;
+  color: #c9a96a;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.counts-box {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #e0d6c2;
+  text-align: center;
+  margin-bottom: 24px;
+  max-width: 360px;
+  opacity: 0.9;
+}
+
 /* ========== 首页 ========== */
 #home-screen {
   flex-direction: column;
