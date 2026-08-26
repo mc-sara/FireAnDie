@@ -12,9 +12,11 @@ export default async (req, context) => {
 
   // 读取当前全部计数
   async function readAll() {
-    const keys = await store.list();
+    const result = await store.list();
+    const blobs = (result && result.blobs) || [];
     const counts = {};
-    for (const key of keys) {
+    for (const blob of blobs) {
+      const key = blob.key;
       const v = await store.get(key);
       counts[key] = parseInt(v || '0', 10) || 0;
     }
