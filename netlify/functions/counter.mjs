@@ -3,7 +3,7 @@
 // GET  /.netlify/functions/counter        → 返回全部计数
 // POST /.netlify/functions/counter        → body { item: "金元宝" } → 该物品+1，返回全部计数
 
-import { getStore } from 'netlify:blobs';
+import { getStore } from '@netlify/blobs';
 
 const STORE_NAME = 'yang-ex-counts';
 const FIXED_NAME = '羊的前任';
