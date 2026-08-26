@@ -1,10 +1,14 @@
 // Netlify Function：为"羊的前任"按物品分开计数
-// 使用 Netlify Blobs 存储（通过 context.blobs 访问，无需额外依赖）
+// 使用 @netlify/blobs 存储
 // GET  /.netlify/functions/counter        → 返回全部计数
 // POST /.netlify/functions/counter        → body { item: "金元宝" } → 该物品+1，返回全部计数
 
+import { getStore } from '@netlify/blobs';
+
+const STORE_NAME = 'yang-ex-counts';
+
 export default async (req, context) => {
-  const store = context.blobs.getStore('yang-ex-counts');
+  const store = getStore(STORE_NAME);
 
   // 读取当前全部计数
   async function readAll() {

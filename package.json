@@ -1,0 +1,9 @@
+{
+  "name": "fireandie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "烧纸祭奠页面",
+  "dependencies": {
+    "@netlify/blobs": "^8"
+  }
+}
