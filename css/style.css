@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #0a0a0a url('../assets/bg/背景图.png') center/cover no-repeat fixed;
+  color: #e0d6c2;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+}
+
+#app {
+  height: 100%;
+  position: relative;
+}
+
+/* 屏幕切换 */
+.screen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ========== 首页 ========== */
+#home-screen {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.title-img {
+  width: 22vw;
+  max-width: 140px;
+  min-width: 90px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin-bottom: 36px;
+  filter: drop-shadow(0 0 20px rgba(201, 169, 106, 0.4));
+  pointer-events: none;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.input-row label {
+  font-size: 16px;
+  color: #8a8275;
+  white-space: nowrap;
+}
+
+#name-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(201, 169, 106, 0.3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: #e0d6c2;
+  outline: none;
+  font-family: inherit;
+}
+
+#name-input::placeholder {
+  color: #555048;
+}
+
+#name-input:focus {
+  border-color: rgba(201, 169, 106, 0.6);
+}
+
+/* ========== 横向滚动选择器 ========== */
+.picker {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  gap: 24px;
+  padding: 20px 0;
+  scrollbar-width: none;
+}
+
+/* 首尾占位，让第一个和最后一个卡片都能滚到正中央 */
+.picker::before,
+.picker::after {
+  content: '';
+  flex: 0 0 calc(50% - 77px); /* 77 = 卡片宽度130/2 + gap24/2 */
+  display: block;
+}
+
+.picker::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  scroll-snap-align: center;
+  flex: 0 0 auto;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid transparent;
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+  opacity: 0.4;
+  transform: scale(0.8);
+}
+
+.card.active {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(201, 169, 106, 0.7);
+  box-shadow: 0 0 24px rgba(201, 169, 106, 0.25);
+}
+
+.card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.card span {
+  font-size: 14px;
+  color: #c9a96a;
+}
+
+.current-name {
+  font-size: 18px;
+  color: #e0d6c2;
+  margin-top: 8px;
+  margin-bottom: 32px;
+  letter-spacing: 2px;
+}
+
+/* ========== 按钮 ========== */
+.burn-btn {
+  width: 100%;
+  max-width: 320px;
+  padding: 16px;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b0000, #c0392b);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 4px 20px rgba(192, 57, 43, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.burn-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 10px rgba(192, 57, 43, 0.3);
+}
+
+/* ========== 燃烧屏 ========== */
+#burn-screen {
+  /* 背景由 body 统一提供 */
+}
+
+#burn-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ========== 结束屏 ========== */
+#done-screen {
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.done-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.done-text {
+  font-size: 24px;
+  color: #c9a96a;
+  letter-spacing: 3px;
+  text-shadow: 0 0 16px rgba(201, 169, 106, 0.4);
+  text-align: center;
+}
+
+.again-btn {
+  padding: 14px 40px;
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #c9a96a;
+  background: transparent;
+  border: 1px solid rgba(201, 169, 106, 0.5);
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.again-btn:active {
+  background: rgba(201, 169, 106, 0.1);
+}

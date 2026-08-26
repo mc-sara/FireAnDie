@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>祭 · 烧纸</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 首页 -->
+    <section id="home-screen" class="screen active">
+      <img class="title-img" src="assets/paper/祭.png" alt="祭">
+      <div class="input-row">
+        <label for="name-input">收件人</label>
+        <input id="name-input" type="text" placeholder="先祖" maxlength="20" autocomplete="off">
+      </div>
+      <div id="picker" class="picker"></div>
+      <div id="current-name" class="current-name">金纸</div>
+      <button id="burn-btn" class="burn-btn">点燃</button>
+    </section>
+
+    <!-- 燃烧屏 -->
+    <section id="burn-screen" class="screen">
+      <canvas id="burn-canvas"></canvas>
+    </section>
+
+    <!-- 结束屏 -->
+    <section id="done-screen" class="screen">
+      <div class="done-content">
+        <div id="done-text" class="done-text">已送达</div>
+        <button id="again-btn" class="again-btn">再烧一张</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/burn.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
